@@ -15,7 +15,7 @@ Try to guess what it is. Here are some clues:
 When I say:    That means:
     Pico       One digit is correct but in the wrong position.
     Fermi      One digit is correct and in the right position.
-    Bagels     No digit is correct.end=
+    Bagels     No digit is correct.
 
 For example if the secret number was 248 and your guess was 843, the
 clues would be Fermi Pico. '''.format(NUM_DIGITS))
@@ -24,7 +24,7 @@ clues would be Fermi Pico. '''.format(NUM_DIGITS))
         #This stores the secret number the player needs to guess:
         secretNum = getSecretNum()
         print('I have thought up a number.')
-        print(' You have {} guesses to get it.')
+        print(' You have {} guesses to get it.'.format(MAX_GUESSES))
 
         numGuesses = 1
         while numGuesses <= MAX_GUESSES:
@@ -62,21 +62,20 @@ def getSecretNum():
     return secretNum
 
 def getClues(guess, secretNum):
-    """Returns a string with the pico, fermi, bagels clues for a guess
-    and secret number pair."""
-    if guess ==secretNum:
+    if guess == secretNum:
         return 'You got it!'
 
-        clues = []
-        for i in range(len(guess)):
-            if guess[i] == secretNum[i]:
-                clues.append('Fermi')
-            elif guess[i] in secretNum:
-                clues.append('Pico')
+    clues = []
+    for i in range(len(guess)):
+        if guess[i] == secretNum[i]:
+            clues.append('Fermi')
+        elif guess[i] in secretNum:
+            clues.append('Pico')
+
     if len(clues) == 0:
         return 'Bagels'
-        clues.sort()
-        return ' '.join(clues)
+    clues.sort()
+    return ' '.join(clues)
 
 
 # If the program is run (instead of imported), run the game:
