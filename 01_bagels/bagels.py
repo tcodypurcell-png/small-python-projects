@@ -46,7 +46,7 @@ clues would be Fermi Pico. '''.format(NUM_DIGITS))
 
  #Ask player if they want to play again
         print(' Do you want to play again? (yes or no)')
-        if not inut('>').lower().startswith('y'):
+        if not input('>').lower().startswith('y'):
             break
     print('Thanks for playing!')
 
@@ -68,21 +68,14 @@ def getClues(guess, secretNum):
         return 'You got it!'
 
         clues = []
-
         for i in range(len(guess)):
             if guess[i] == secretNum[i]:
-                # A correct digit is in the correct place.
                 clues.append('Fermi')
             elif guess[i] in secretNum:
-                # A correct digit is in the incorrect place.
                 clues.append('Pico')
     if len(clues) == 0:
-        return 'Bagels' #There are no correct digits at all.
-    else:
-        # Sort the clues into alphabetical order so their original order
-        # doesn't give information away.
+        return 'Bagels'
         clues.sort()
-        # Make a single string from the lsit of string clues.
         return ' '.join(clues)
 
 
